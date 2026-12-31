@@ -349,7 +349,7 @@ void main(){
   vec3 c=mix(mix(vec3(.72,.58,.67),vec3(.40,.28,.43),uOpen),vec3(.975,.930,.885),uLit);
   float fib=smoothstep(.035,.0,abs(vn(vP*vec2(.035,.24)+7.)-.5))+smoothstep(.03,.0,abs(vn(vec2(vP.x*.21+vP.y*.09,vP.y*.03-vP.x*.02)+3.)-.5));
   c*=1.+(vn(vP*.9)-.5)*.045+(vn(vP*.012+9.)-.5)*.07-fib*.022;
-  vec2 f1=pressed(vP-vec2(.5*uBox.z-46.,uBox.w-92.),150.), f2=pressed(vP-vec2(-.5*uBox.z+18.,30.),92.);
+  vec2 f1=pressed(vP-vec2(.5*uBox.z-46.,uBox.w-92.),150.), f2=pressed(vP-vec2(-.5*uBox.z+18.,30.),92.)+pressed(vP-vec2(-.5*uBox.z-6.,uBox.w*.60),84.); // три: чётное не дарят
   c=mix(c,vec3(.93,.50,.63),(f1.y+f2.y*.7)*.24); c=mix(c,vec3(.70,.27,.47),(f1.x+f2.x*.7)*.34);
   float k=vP.y/uBox.w*uPan, q=(fract(k+.5)-.5)*uBox.w/uPan, in1=step(.5,k)*step(k,uPan-.5), up=mod(floor(k+.5),2.)*2.-1.; // сгибы
   c*=1.+in1*up*(exp(-q*q/1.6)*.05+sign(q)*exp(-abs(q)/26.)*.035);
